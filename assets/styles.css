@@ -1,0 +1,256 @@
+/* Layout only. Colours, sizes and spaces come from tokens.css. */
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font: var(--weight-text) var(--size-body)/var(--lead-body) var(--font);
+  transition: background-color var(--time-text) linear;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+ul, ol { list-style: none; padding: 0; }
+b { font-weight: var(--weight-strong); }
+#picture { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---- Words ---- */
+h1, h2 {
+  font-size: var(--size-title);
+  font-weight: var(--weight-strong);
+  font-stretch: var(--width-title);
+  line-height: var(--lead-tight);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+h2:focus { outline: none; }
+.name { font-stretch: var(--width-display); line-height: 0.86; letter-spacing: -0.03em; margin-left: -0.03em; padding-bottom: 0.1em; white-space: nowrap; width: max-content; }
+.lead { max-width: 36ch; text-wrap: pretty; }
+.legend { color: var(--text-2); }
+.legend { max-width: 40ch; }
+
+/* ---- Cards ---- */
+.card {
+  position: fixed;
+  inset: calc(var(--space-6) + env(safe-area-inset-top, 0px)) 0 calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
+  padding: 0 var(--margin);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  overflow: hidden auto;
+  touch-action: pan-y;
+  scrollbar-width: none;
+  visibility: hidden;
+  opacity: 0;
+}
+.card.is-on { visibility: visible; opacity: 1; transition: opacity var(--time-text) linear; }
+.words { flex: none; display: flex; flex-direction: column; gap: var(--space-4); }
+.plot { flex: 1 0 var(--plot-min); position: relative; touch-action: none; }
+.is-scrolly .plot { touch-action: pan-y; }
+.plot:has(> .axis) { margin-bottom: calc(var(--size-small) * 1.4 + var(--space-1) + 2px); }
+
+/* Month names under their columns */
+.axis span {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  width: calc(100% / 12);
+  font-size: var(--size-small);
+  font-stretch: 78%;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+.month-counts span { position: absolute; transform: translateY(-100%); line-height: 1.3; }
+.month-counts .is-top { font-weight: var(--weight-strong); color: var(--text); }
+
+/* ---- Labels beside or above rows of balls: ranking and themes ---- */
+.labels { position: absolute; inset: 0; }
+.labels li { position: absolute; left: 0; right: 0; }
+.labels p { display: flex; align-items: baseline; gap: var(--space-2); font-size: var(--size-small); line-height: 1.3; }
+.labels b { font-weight: var(--weight-strong); font-stretch: var(--width-title); white-space: nowrap; }
+.labels .count { font-variant-numeric: tabular-nums; }
+
+/* ---- Titled rows, each beside its ball ---- */
+.rows li { position: absolute; left: 0; right: 0; padding-left: 5.5rem; display: flex; align-items: center; }
+.rows.is-big li { padding-left: 9.5rem; }
+.rows.is-big b { font-size: var(--size-name); }
+.rows p { line-height: 1.2; text-wrap: pretty; }
+.rows b, .rows span { display: block; }
+.rows span { color: var(--text-2); font-size: var(--size-small); margin-top: var(--space-1); }
+
+/* ---- Twelve small facts, each beside its ball ---- */
+.grid { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); align-content: space-around; }
+.grid li { padding-left: 3.25rem; min-height: 2.75rem; line-height: 1.2; }
+.grid span { display: block; font-size: var(--size-small); color: var(--text-2); }
+.grid b { font-stretch: var(--width-small); text-wrap: pretty; }
+.grid.is-names { grid-template-columns: 1fr; }
+.grid.is-names li { display: flex; flex-direction: column-reverse; justify-content: center; }
+.grid.is-names b { font-size: var(--size-name); font-stretch: var(--width-title); }
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---- The picture to keep, and the last screen ---- */
+.card-card .plot { flex: 1 1 0; min-height: 16rem; }
+.keepsake { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; border-radius: var(--space-3); box-shadow: 0 0 0 2px var(--unlit); }
+.pill { all: unset; cursor: pointer; flex: none; align-self: center; box-sizing: border-box; min-height: var(--tap); padding: 0 var(--space-5); display: inline-flex; align-items: center; justify-content: center; border-radius: var(--round); background: var(--button); color: var(--button-text); font-weight: var(--weight-strong); font-stretch: var(--width-title); }
+.pill:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.card-closing .plot { flex: 1 1 8rem; min-height: 8rem; }
+.touch { flex: none; display: grid; justify-items: center; gap: var(--space-3); }
+.touch p { color: var(--text-2); }
+.links { display: grid; grid-template-columns: repeat(3, minmax(0, 5.25rem)); justify-content: center; gap: var(--space-2); width: 100%; }
+.links a { width: 100%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; color: var(--ball-text); font-size: var(--size-small); font-weight: var(--weight-strong); font-stretch: 78%; text-decoration: none; transition: transform var(--time-text); }
+.links a:hover { transform: translateY(-4px); }
+
+/* ---- The names. The balls and the letters on them are part of the picture; these are the buttons on top ---- */
+.who button { all: unset; position: absolute; border-radius: 50%; cursor: pointer; color: transparent; user-select: none; overflow: hidden; display: grid; place-items: center; }
+.who button:is(:hover, :focus-visible) { outline: 4px solid var(--text); outline-offset: 4px; }
+
+/* ---- The note beside a ball ---- */
+.tip { position: fixed; z-index: 4; max-width: min(20rem, calc(100vw - 1.5rem)); padding: var(--space-3) var(--space-4); border-radius: var(--space-4); background: var(--button); color: var(--button-text); line-height: 1.25; pointer-events: none; }
+.tip[hidden] { display: none; }
+.tip > * { display: block; }
+.tip span { font-size: var(--size-small); margin-top: 0.125rem; }
+
+/* ---- Questions ---- */
+.options { flex: none; display: grid; gap: var(--space-2); }
+.options button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  min-height: 3.25rem;
+  padding: var(--space-2) var(--space-4);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  border-radius: var(--round);
+  background: var(--panel);
+  color: var(--text);
+  font-weight: var(--weight-strong);
+  line-height: 1.2;
+}
+.options button:enabled:hover { box-shadow: inset 0 0 0 2px var(--text); }
+.options button:disabled { cursor: default; }
+.options .side { color: inherit; font-weight: var(--weight-text); }
+.options .is-picked { box-shadow: inset 0 0 0 2px var(--text); }
+.options .is-right > span:first-child::before { content: "✓"; margin-right: var(--space-2); }
+.options .is-right { background: var(--button); color: var(--button-text); }
+.verdict { flex: none; min-height: calc(1.3em * 1.2 + 2em * var(--lead-body)); max-width: 60ch; }
+.verdict > * { display: block; text-wrap: pretty; }
+.verdict b { font-size: 1.3em; line-height: 1.2; font-stretch: var(--width-title); }
+
+/* ---- Lists ---- */
+.list li { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: var(--space-3); align-items: center; padding-block: var(--space-2); line-height: 1.25; overflow-wrap: anywhere; }
+.side { font-size: var(--size-small); color: var(--text-2); }
+.dot { width: calc(2.5rem * var(--size)); aspect-ratio: 1; border-radius: 50%; justify-self: center; }
+.card-list .plot { display: none; }
+
+/* ---- Navigation ---- */
+.progress { position: fixed; z-index: 2; top: env(safe-area-inset-top, 0px); left: var(--margin); right: calc(var(--margin) + 3.25rem); display: flex; }
+.music { all: unset; position: fixed; z-index: 3; top: env(safe-area-inset-top, 0px); right: calc(var(--margin) - 0.75rem); width: var(--tap); height: var(--tap); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.1875rem; }
+.music i { width: 0.25rem; height: 0.25rem; border-radius: 0.25rem; background: var(--text); }
+.music.is-on i { height: 1.125rem; animation: beat 0.9s ease-in-out infinite alternate; }
+.music.is-on i:nth-child(2) { animation-duration: 0.7s; }
+.music.is-on i:nth-child(3) { animation-duration: 1.1s; }
+@keyframes beat { from { transform: scaleY(0.35); } }
+.progress button { all: unset; flex: 0 1 1.25rem; height: 2.75rem; cursor: pointer; display: flex; align-items: center; }
+.progress button[hidden] { display: none; }
+.progress button::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--unlit); }
+.progress button.is-done::before { background: var(--text); }
+
+.bar {
+  position: fixed;
+  z-index: 2;
+  inset: auto var(--margin) env(safe-area-inset-bottom, 0px);
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  gap: min(var(--space-4), 5.1vw);
+}
+.bar button, dialog header button {
+  all: unset;
+  cursor: pointer;
+  min-height: var(--tap);
+  display: inline-flex;
+  align-items: center;
+  font-weight: var(--weight-strong);
+  font-stretch: var(--width-title);
+  white-space: nowrap;
+}
+.bar button:hover, dialog header button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.bar button[hidden] { display: none; }
+.bar button { font-size: min(var(--size-body), 4.9vw); } /* all four still fit when text is enlarged */
+#next { margin-left: auto; border-radius: var(--round); padding-inline: min(var(--space-4), 5.1vw); background: var(--button); color: var(--button-text); }
+#next:hover { text-decoration: none; }
+#next.is-quiet { background: none; color: var(--text); padding-inline: 0; }
+#next.is-quiet:hover { text-decoration: underline; }
+:is(button, a):focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+/* ---- The side sheet: the same tasks as text ---- */
+dialog {
+  border: 0;
+  padding: 0;
+  width: min(100%, 46rem);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0 0 0 auto;
+  background: var(--own);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #000; opacity: 0.55; }
+dialog header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--own);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--margin) var(--space-3);
+}
+dialog h2 { font-size: var(--size-name); }
+dialog .list { padding: 0 var(--margin); }
+
+/* ---- Desktop ---- */
+@media (min-width: 900px) {
+  .card { inset-block-start: 4rem; gap: var(--space-5); }
+  .words { gap: var(--space-3); }
+  .grid { grid-template-columns: repeat(4, 1fr); gap: var(--space-5) var(--space-4); }
+  .grid li { padding-left: 6.5rem; min-height: 6rem; display: flex; flex-direction: column; justify-content: center; }
+  .grid b { font-size: var(--size-name); font-stretch: var(--width-title); }
+
+  .links { grid-template-columns: repeat(6, 5.5rem); gap: var(--space-3); }
+  .words h2:not(.display, .name) { max-width: 26ch; }
+  .words .lead { max-width: 60ch; }
+  .labels p { font-size: var(--size-body); padding-right: 77%; justify-content: space-between; } /* matches LABEL in app.js */
+  .labels b { overflow: hidden; text-overflow: ellipsis; }
+  .options { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .options:not(.is-long) { grid-template-columns: repeat(4, 1fr); }
+  .options button { min-height: 4.5rem; }
+  .verdict { min-height: calc(1.3em * 1.2 + 1em * var(--lead-body)); }
+  .bar { gap: var(--space-5); }
+  #next { padding-inline: var(--space-4); }
+  .card-list .words { position: sticky; top: 0; z-index: 1; background: var(--ground); padding-bottom: var(--space-4); }
+  .rows li { padding-left: 8rem; }
+  .rows b { font-size: var(--size-name); font-stretch: var(--width-title); }
+  .rows.is-across li { padding: 0; }
+  .grid.is-names { grid-template-columns: repeat(3, 1fr); }
+  .rows.is-big li { padding-left: 17rem; }
+  .rows.is-big b { font-size: var(--size-title); line-height: 1.05; }
+  .card-list .list { columns: 2; column-gap: var(--space-6); }
+  .list li { break-inside: avoid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+@media (min-width: 900px) and (max-height: 760px) {
+  .links { grid-template-columns: repeat(6, 4.75rem); }
+  .touch { gap: var(--space-2); }
+  .card-closing { gap: var(--space-3); }
+  .card-closing .plot { flex-basis: 5rem; min-height: 5rem; }
+}
